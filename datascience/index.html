@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HayMedics Masterclass — Full-Stack Data Science in 5 Months · ₦40,000 Flash Offer</title>
-<meta name="description" content="Full-stack data science for healthcare and data professionals. Biostatistics, Python, SPSS, Excel, Machine Learning, Research Writing. Was ₦120,000 — now ₦40,000 for your 2027 New Year evolution.">
+<title>HayMedics Masterclass — Full-Stack Data Science in 5 Months · ₦90,000 or 3 × ₦30,000</title>
+<meta name="description" content="Full-stack data science for healthcare and data professionals. Biostatistics, Python, SPSS, Excel, Machine Learning, Research Writing. Was ₦120,000 — now ₦90,000, or ₦30,000 a month for 3 months.">
 <meta name="theme-color" content="#1E3E7B">
-<meta property="og:title" content="HayMedics Masterclass · ₦40,000 Flash Offer">
-<meta property="og:description" content="Was ₦120,000, now ₦40,000. Full-stack data science in 5 months — lifetime access, verifiable certificate, direct tutor support.">
+<meta property="og:title" content="HayMedics Masterclass · ₦90,000 or 3 × ₦30,000">
+<meta property="og:description" content="Was ₦120,000, now ₦90,000, or ₦30,000 a month for 3 months. Full-stack data science in 5 months — lifetime access, verifiable certificate, direct tutor support.">
 <meta property="og:type" content="website">
 
 <!-- ═══════════════ META (FACEBOOK) PIXEL — paste your Pixel ID below ═══════════════ -->
@@ -244,11 +244,52 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
   .nav-cta{padding:8px 14px;font-size:12.5px}
 }
 </style>
+
+<!-- ═══════════════ PAYMENTS + GOOGLE ADS — paste your 3 codes below ═══════════════ -->
+<script>
+window.HM_CONFIG = {
+  paystackKey:   'pk_live_dedcc409056ed7771da6e239323c5668c3c0ab04', // Paystack PUBLIC key (starts pk_live_). Never the secret key.
+  priceNaira:    90000,                      // full price
+  instalment:    30000,                      // each of the 3 monthly payments
+  instalmentPlan: '',                        // optional Paystack plan code (PLN_...) to auto-charge months 2 and 3
+  googleAdsId:   'AW-XXXXXXXXXX',            // Google tag ID from Google Ads
+  purchaseLabel: 'PURCHASE_LABEL',           // label of the "Masterclass purchase" conversion
+  thankYouPage:  'thank-you.html'
+};
+(function (c) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  if (!/^AW-\d+$/.test(c.googleAdsId)) return;  // codes not pasted yet: do nothing
+  var t = document.createElement('script'); t.async = true;
+  t.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.googleAdsId;
+  document.head.appendChild(t);
+  gtag('js', new Date()); gtag('config', c.googleAdsId);
+})(window.HM_CONFIG);
+</script>
+<script src="https://js.paystack.co/v2/inline.js" async></script>
+<style>
+.pay-modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+.pay-modal.open{display:flex}
+.pay-box{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:26px 24px 22px;box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative;max-height:94vh;overflow:auto}
+.pay-box h3{color:var(--navy);font-size:21px;line-height:1.25;margin:0 30px 4px 0}
+.pay-box .pay-sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.pay-box label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:12px 0 5px}
+.pay-box input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.pay-box input:focus{outline:none;border-color:var(--navy)}
+.pay-box .pay-err{display:none;background:#FEF2F2;color:#B42318;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:14px}
+.pay-box .btn{width:100%;margin-top:18px;border:none}
+.pay-opts{display:grid;gap:10px;margin:4px 0 6px}
+.pay-opt{display:flex!important;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0!important;font-weight:500!important;font-size:14px!important;line-height:1.35;cursor:pointer}
+.pay-opt input{width:auto!important;margin-top:3px;accent-color:var(--navy)}
+.pay-opt:has(input:checked){border-color:var(--navy);background:#F5F7FF}
+.pay-box .pay-safe{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+.pay-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:none;border-radius:50%;background:var(--soft);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+</style>
 </head>
 <body>
 
 <div class="topbar">
-  <span class="label">🔥 Flash offer · <b>₦120,000 → ₦40,000</b> ·</span>
+  <span class="label">🔥 Flash offer · <b>₦120,000 → ₦90,000</b> or 3 × ₦30,000 ·</span>
   <span class="label">Price resets in</span>
   <span class="countdown" id="countdown" aria-label="Time remaining in flash offer">
     <span class="unit" id="cd-h">00</span><span class="colon">:</span>
@@ -271,31 +312,31 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-eyebrow"><span class="dot"></span>Flash offer · Limited window</div>
-    <h1>Become <em>data-fluent</em>. In 5 months. For ₦40,000.</h1>
+    <h1>Become <em>data-fluent</em>. In 5 months. For ₦90,000.</h1>
     <p class="hero-sub">Full-stack data science — <strong>Biostatistics, Python, Excel, SPSS, Machine Learning, AI and Research</strong> — built for healthcare and data professionals. Self-paced recordings on Telegram, a tracker that holds you accountable, direct access to the tutor, and a verifiable certificate at the end.</p>
 
     <div class="price-wrap">
-      <span class="price-badge">SAVE ₦80,000</span>
+      <span class="price-badge">SAVE ₦30,000</span>
       <div class="price-block">
         <div class="price-old">₦120,000</div>
         <div class="price-new">
           <div class="label">Your price today</div>
-          <div class="amount">₦40,000</div>
+          <div class="amount">₦90,000</div>
         </div>
       </div>
     </div>
 
     <div class="hero-ctas">
-      <a href="https://selar.com/771ql77911" target="_blank" rel="noopener" class="btn primary lg">
+      <a href="#pay" data-pay class="btn primary lg">
         <svg viewBox="0 0 24 24"><path d="M19 7h-3V5a3 3 0 00-3-3h-2a3 3 0 00-3 3v2H5a1 1 0 00-1 1v12a2 2 0 002 2h12a2 2 0 002-2V8a1 1 0 00-1-1zM10 5a1 1 0 011-1h2a1 1 0 011 1v2h-4V5zm10 15a1 1 0 01-1 1H5a1 1 0 01-1-1V9h4v2a1 1 0 002 0V9h4v2a1 1 0 002 0V9h4v11z"/></svg>
-        Buy now on Selar
+        Pay ₦90,000 now
       </a>
-      <a href="https://wa.me/2348107820971?text=Hi%20Dr.%20Awwal%2C%20I%27d%20like%20to%20enrol%20in%20the%20HayMedics%20Masterclass%20at%20the%20%E2%82%A640%2C000%20flash%20offer." target="_blank" rel="noopener" class="btn wa lg">
+      <a href="https://wa.me/2348107820971?text=Hi%20Dr.%20Awwal%2C%20I%27d%20like%20to%20enrol%20in%20the%20HayMedics%20Masterclass." target="_blank" rel="noopener" class="btn wa lg">
         <svg viewBox="0 0 24 24"><path d="M19.05 4.91A9.8 9.8 0 0012.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01z"/></svg>
         Pay via DM (WhatsApp)
       </a>
     </div>
-    <span class="btn-note">💳 Installmental payment available — DM for details</span>
+    <span class="btn-note">💳 Or pay in 3 instalments: ₦30,000 a month for 3 months · or <a href="https://selar.com/771ql77911" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">pay on Selar</a></span>
 
     <div class="trust">
       <div class="trust-item"><span class="ck">✓</span>Lifetime access on Telegram</div>
@@ -617,7 +658,7 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
   <div class="wrap" style="text-align:center">
     <span class="sec-label">Your access, your way</span>
     <h2>One price. <em>Three payment paths.</em></h2>
-    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Pay on Selar in one tap, transfer directly to the Academy account, or DM for installments. Whatever works for you — I want you in.</p>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Pay securely online by card, bank transfer or USSD, transfer directly to the Academy account, or spread it over 3 months at ₦30,000 a month. Whatever works for you — I want you in.</p>
 
     <div class="pricing">
       <div class="price-card">
@@ -626,9 +667,9 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
         <div class="pay-tagline">Lifetime access · All modules · Certificate</div>
         <div class="price-row">
           <span class="was">₦120,000</span>
-          <span class="now">₦40,000</span>
+          <span class="now">₦90,000</span>
         </div>
-        <div class="save-line">You save ₦80,000 · One-time offer</div>
+        <div class="save-line">You save ₦30,000 · Or 3 × ₦30,000 monthly</div>
 
         <ul class="price-features">
           <li>100+ structured lessons across 11 modules</li>
@@ -643,14 +684,15 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
           <li>Open to healthcare AND non-healthcare professionals</li>
         </ul>
 
-        <a href="https://selar.com/771ql77911" target="_blank" rel="noopener" class="btn primary wide lg" style="width:100%">
-          🛒 Buy now on Selar · ₦40,000
+        <a href="#pay" data-pay class="btn primary wide lg" style="width:100%">
+          🔒 Pay ₦90,000 securely
         </a>
 
         <div class="pay-methods">
+          <a href="https://selar.com/771ql77911" target="_blank" rel="noopener" class="btn secondary wide" style="width:100%;margin-bottom:16px">🛒 Pay on Selar instead</a>
           <h4>Prefer to pay directly?</h4>
           <div class="pay-list">
-            <div><b>1 · Bank transfer</b> — send ₦40,000 to:</div>
+            <div><b>1 · Bank transfer</b> — send ₦90,000 (or ₦30,000 for your first instalment) to:</div>
           </div>
           <div class="bank-card">
             <div class="row"><span>Bank</span><span>Monie Point</span></div>
@@ -659,7 +701,7 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
           </div>
           <div class="pay-list" style="margin-top:12px">
             <div><b>2 · DM the receipt</b> — send proof of payment via WhatsApp <b>08107820971</b> for instant access.</div>
-            <div><b>3 · Installmental payment</b> — DM to split the fee across the cohort.</div>
+            <div><b>3 · Instalments</b> — ₦30,000 a month for 3 months (₦90,000 in total). Choose it at checkout or DM us.</div>
           </div>
 
           <a href="https://wa.me/2348107820971?text=Hi%20Dr.%20Awwal%2C%20I%27d%20like%20to%20enrol%20in%20the%20HayMedics%20Masterclass.%20Please%20share%20details." target="_blank" rel="noopener" class="btn wa wide" style="width:100%;margin-top:14px">
@@ -680,7 +722,7 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
 
     <div class="faq">
       <details><summary>Is this really a one-time price?</summary>
-        <p>Yes. The regular tuition has always been ₦120,000. This ₦40,000 offer is my 2027 New Year promotion — it closes without warning. When it ends, the price goes back to ₦120,000.</p>
+        <p>Yes. The regular tuition has always been ₦120,000. This ₦90,000 offer is my 2027 New Year promotion — it closes without warning. When it ends, the price goes back to ₦120,000.</p>
       </details>
       <details><summary>Do I have to be a doctor or in healthcare?</summary>
         <p>Not at all. The teaching examples use healthcare scenarios because that's where I come from and where the richest data sits — but the skills (SPSS, Python, Excel, Machine Learning, research writing) apply everywhere. Non-medical learners have graduated from past cohorts and done extremely well.</p>
@@ -695,7 +737,7 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
         <p>When you finish and pass the final exam on the Certification Portal, you get a verifiable certificate with a unique ID and QR code. Employers, universities and scholarship committees can verify it online in seconds.</p>
       </details>
       <details><summary>Can I pay in installments?</summary>
-        <p>Yes. DM me on WhatsApp (08107820971) and we'll split the ₦40,000 in a way that works for you.</p>
+        <p>Yes. Pay ₦30,000 a month for three months, ₦90,000 in total. Choose “3 monthly instalments” at checkout, or DM me on WhatsApp (08107820971).</p>
       </details>
       <details><summary>How long do I have to finish?</summary>
         <p>The programme is structured for 5 months, but you have lifetime access to the recordings on Telegram. Finish in 5 months. Finish in a year. Finish at whatever pace your life allows.</p>
@@ -710,13 +752,14 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
 <!-- ═══════════════ FINAL CTA ═══════════════ -->
 <section class="final-cta">
   <div class="wrap">
-    <h2>₦40,000. Lifetime access. <em>No catch.</em></h2>
+    <h2>₦90,000. Lifetime access. <em>No catch.</em></h2>
     <p>Your 2027 self will either thank you for pulling the trigger today — or wish you had. Pick the right side.</p>
-    <a href="https://selar.com/771ql77911" target="_blank" rel="noopener" class="btn primary lg">
-      🛒 Enrol now on Selar
+    <a href="#pay" data-pay class="btn primary lg">
+      🔒 Enrol now · From ₦30,000
     </a>
     <div style="margin-top:14px">
       <a href="https://wa.me/2348107820971?text=Hi%20Dr.%20Awwal%2C%20I%27d%20like%20to%20enrol%20in%20the%20HayMedics%20Masterclass." target="_blank" rel="noopener" style="color:rgba(255,255,255,.9);font-size:14px;text-decoration:underline">Or DM me directly on WhatsApp →</a>
+      <span style="color:rgba(255,255,255,.6);margin:0 6px">·</span><a href="https://selar.com/771ql77911" target="_blank" rel="noopener" style="color:rgba(255,255,255,.9);font-size:14px;text-decoration:underline">Pay on Selar</a>
     </div>
   </div>
 </section>
@@ -799,5 +842,94 @@ footer .socials svg{width:18px;height:18px;fill:currentColor}
 })();
 </script>
 
+
+<!-- ═══════════════ PAYSTACK CHECKOUT ═══════════════ -->
+<div class="pay-modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <form class="pay-box" id="payForm" novalidate>
+    <button type="button" class="pay-x" id="payClose" aria-label="Close">×</button>
+    <h3 id="payTitle">Enrol in the HayMedics Masterclass</h3>
+    <div class="pay-sub">Lifetime access. We'll send your next steps to this email and WhatsApp number.</div>
+    <div class="pay-opts">
+      <label class="pay-opt"><input type="radio" name="payPlan" value="full" checked><span><b>Pay in full</b><br>₦90,000 once</span></label>
+      <label class="pay-opt"><input type="radio" name="payPlan" value="inst"><span><b>3 monthly instalments</b><br>₦30,000 today, then ₦30,000 in each of the next 2 months</span></label>
+    </div>
+    <label for="payName">Full name</label>
+    <input id="payName" autocomplete="name" required>
+    <label for="payEmail">Email address</label>
+    <input id="payEmail" type="email" autocomplete="email" inputmode="email" required>
+    <label for="payPhone">WhatsApp number</label>
+    <input id="payPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0810 000 0000" required>
+    <div class="pay-err" id="payErr"></div>
+    <button type="submit" class="btn primary lg" id="payBtn">🔒 Continue to secure payment</button>
+    <div class="pay-safe">Payment processed by Paystack · card, bank transfer or USSD<br>Prefer Selar? <a href="https://selar.com/771ql77911" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">Pay on Selar</a></div>
+  </form>
+</div>
+
+<script>
+(function () {
+  var c = window.HM_CONFIG, $ = function (id) { return document.getElementById(id); };
+  var modal = $('payModal'), err = $('payErr'), btn = $('payBtn');
+  var DM = 'https://wa.me/2348107820971?text=' + encodeURIComponent("Hi Dr. Awwal, I'd like to enrol in the HayMedics Masterclass.");
+
+  function open() { err.style.display = 'none'; modal.classList.add('open'); setTimeout(function () { $('payName').focus(); }, 50); }
+  function close() { modal.classList.remove('open'); }
+  function fail(msg) { err.innerHTML = msg; err.style.display = 'block'; modal.classList.add('open'); btn.disabled = false; btn.textContent = '🔒 Continue to secure payment'; }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (a.hasAttribute('data-pay')) { e.preventDefault(); open(); }
+    else if (a.href.indexOf('wa.me/2348107820971') > -1 && window.fbq) fbq('track', 'Contact');
+    else if (a.href.indexOf('selar.com/') > -1 && window.fbq) fbq('track', 'InitiateCheckout', { value: c.priceNaira, currency: 'NGN' });
+  });
+  $('payClose').onclick = close;
+  $('payForm').addEventListener('input', function () { err.style.display = 'none'; });
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  $('payForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('payName').value.trim(), email = $('payEmail').value.trim(), phone = $('payPhone').value.trim();
+    if (name.length < 3) return fail('Please enter your full name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Please enter a valid email address. Your receipt goes there.');
+    if (phone.replace(/\D/g, '').length < 10) return fail('Please enter your WhatsApp number.');
+    if (!/^pk_(live|test)_\w+$/.test(c.paystackKey) || typeof PaystackPop === 'undefined')
+      return fail('Online payment is not available right now. Please <a href="' + DM + '" target="_blank" rel="noopener">DM Dr. Awwal on WhatsApp</a> to enrol.');
+
+    var inst = (document.querySelector('input[name="payPlan"]:checked') || {}).value === 'inst';
+    var amt = inst ? c.instalment : c.priceNaira;
+    var tx = {};
+    if (inst && /^PLN_\w+$/.test(c.instalmentPlan)) tx.plan = c.instalmentPlan;
+    btn.disabled = true; btn.textContent = 'Opening secure payment…';
+    if (window.fbq) fbq('track', 'InitiateCheckout', { value: amt, currency: 'NGN' });
+    close();
+    new PaystackPop().newTransaction(Object.assign(tx, {
+      key: c.paystackKey,
+      email: email,
+      amount: amt * 100,                     // Paystack counts in kobo
+      currency: 'NGN',
+      metadata: { custom_fields: [
+        { display_name: 'Full name', variable_name: 'full_name', value: name },
+        { display_name: 'WhatsApp', variable_name: 'whatsapp', value: phone },
+        { display_name: 'Product', variable_name: 'product', value: 'HayMedics Data Science and Research Masterclass' },
+        { display_name: 'Payment option', variable_name: 'payment_option', value: inst ? 'Instalment 1 of 3 (₦30,000 monthly)' : 'Full payment (₦90,000)' }
+      ] },
+      onSuccess: function (tx) {
+        var ref = tx && (tx.reference || tx.trxref) || '';
+        var next = c.thankYouPage + '?ref=' + encodeURIComponent(ref) + '&name=' + encodeURIComponent(name.split(/\s+/)[0]) + (inst ? '&plan=inst' : '');
+        var gone = false, go = function () { if (!gone) { gone = true; location.href = next; } };
+        if (window.fbq) fbq('track', 'Purchase', { value: amt, currency: 'NGN' });
+        if (/^AW-\d+$/.test(c.googleAdsId)) {
+          gtag('event', 'conversion', { send_to: c.googleAdsId + '/' + c.purchaseLabel, value: amt,
+                                        currency: 'NGN', transaction_id: ref, event_callback: go });
+        }
+        setTimeout(go, 1500);
+      },
+      onCancel: function () { fail('Payment was not completed, so you have not been charged. Try again, or <a href="' + DM + '" target="_blank" rel="noopener">DM us on WhatsApp</a> for help or instalments.'); },
+      onError: function () { fail('The payment window could not open. Check your internet and try again, or <a href="' + DM + '" target="_blank" rel="noopener">DM us on WhatsApp</a>.'); }
+    }));
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Payment received · HayMedics Masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3E7B;--gold:#F4A522;--cream:#FDFAF2;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--wa:#25D366}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{background:#fff;border-radius:20px;max-width:540px;width:100%;padding:36px 30px;box-shadow:0 20px 50px rgba(15,23,42,.1);text-align:center}
+.tick{width:72px;height:72px;border-radius:50%;background:var(--navy);display:grid;place-items:center;margin:0 auto 18px}
+h1{color:var(--navy);font-size:clamp(26px,6vw,34px);line-height:1.15;letter-spacing:-.5px;margin-bottom:10px}
+h1 em{font-family:'Playfair Display',Georgia,serif;color:var(--gold);font-weight:500}
+.lead{color:var(--muted);margin-bottom:18px}
+.ref{display:inline-block;background:#F1F5F9;border:1px dashed var(--navy);border-radius:10px;padding:8px 14px;font-family:'Courier New',monospace;font-size:14px;margin-bottom:22px}
+ol{text-align:left;margin:0 0 24px;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+ol li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:9px;background:var(--gold);color:var(--navy);font-weight:800;display:grid;place-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 20px;border-radius:12px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.btn.form{background:var(--gold);color:var(--navy);margin-bottom:12px;box-shadow:0 10px 24px rgba(244,165,34,.35)}
+.small{font-size:13px;color:var(--muted);margin-top:16px}
+.small a{color:var(--navy)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F4A522" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+  <h1 id="title">Payment received. <em>Welcome!</em></h1>
+  <p class="lead">Thank you for enrolling in the HayMedics Data Science and Research Masterclass.</p>
+  <div class="ref" id="ref" style="display:none"></div>
+  <p class="lead" id="instNote" style="display:none;background:#FFF7E6;border-radius:12px;padding:12px 14px;color:#1A1464">You paid your <b>first instalment of ₦30,000</b>. Your next two payments of ₦30,000 are due one month and two months from today. We will remind you on WhatsApp.</p>
+  <ol>
+    <li><b>Fill your onboarding form now</b> using the button below. Use the same email you paid with.</li>
+    <li><b>Check your email.</b> Your welcome email has the Telegram lessons, WhatsApp community, study group and software links. Look in spam or promotions if you don't see it.</li>
+    <li><b>Keep your Paystack receipt</b> and the reference above in case we need to confirm your payment.</li>
+  </ol>
+  <a class="btn form" id="formBtn" href="#" target="_blank" rel="noopener">📝 Fill my onboarding form</a>
+  <a class="btn" id="wa" href="https://wa.me/2348107820971" target="_blank" rel="noopener">💬 Need help? Chat on WhatsApp</a>
+  <p class="small">Questions? WhatsApp 08107820971.<br><a href="https://haymedicsacademy.com/datascience">Back to haymedicsacademy.com/datascience</a></p>
+</main>
+<script>
+// ═══ Paste your Apps Script onboarding form link here (the web app link that ends in /exec) ═══
+var FORM_URL = 'https://script.google.com/macros/s/AKfycbzqbJwmqbvgvm23yR6_q3qiUlx-fitJSJISwdNDtIE5Cdu0bdA-sRq3AXaU2OBrOTRV/exec';
+(function () {
+  var f = document.getElementById('formBtn');
+  if (/^https:\/\//.test(FORM_URL)) f.href = FORM_URL; else f.style.display = 'none';
+  var q = new URLSearchParams(location.search), ref = (q.get('ref') || '').slice(0, 60), name = (q.get('name') || '').slice(0, 30);
+  if (name) document.getElementById('title').firstChild.textContent = 'Payment received, ' + name + '. ';
+  if (q.get('plan') === 'inst') document.getElementById('instNote').style.display = 'block';
+  if (ref) { var r = document.getElementById('ref'); r.textContent = 'Payment reference: ' + ref; r.style.display = 'inline-block'; }
+  var msg = "Hi Dr. Awwal, I've paid for the HayMedics Masterclass and need help" + (name ? '. My name is ' + name : '') + (ref ? '. Paystack reference: ' + ref : '') + '.';
+  document.getElementById('wa').href = 'https://wa.me/2348107820971?text=' + encodeURIComponent(msg);
+})();
+</script>
+</body>
+</html>
