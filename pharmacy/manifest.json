@@ -1,16 +1,13 @@
 {
   "name": "HayMedics Pharmacy",
-  "short_name": "PharmCare",
-  "description": "HayMedics Pharmacy by HayMedics Academy.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "short_name": "HayMedics",
+  "start_url": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#1E3E7B",
-  "theme_color": "#1E3E7B",
+  "background_color": "#ffffff",
+  "theme_color": "#1E2761",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
