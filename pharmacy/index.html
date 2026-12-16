@@ -315,13 +315,41 @@ const {
   useRef
 } = React;
 
+
+/* ---------- sign-in safety ----------
+   The sign-in is kept only for this browser tab: closing the tab, the browser or the home-screen app signs out.
+   Anyone who opens the link on another device, or later, sees the sign-in page.
+   After IDLE_MINUTES without a tap, click or key press, the app signs out by itself. */
+try { localStorage.removeItem('fm_me'); Object.keys(localStorage).forEach(k => { if (/^sb-.*-auth-token$/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+const IDLE_MINUTES = 15;
+function useIdleSignOut(me, logout) {
+  useEffect(() => {
+    if (!me) return;
+    const mark = () => { try { sessionStorage.setItem('fm_last', String(Date.now())); } catch (e) {} };
+    const check = () => {
+      let last = 0; try { last = Number(sessionStorage.getItem('fm_last')) || 0; } catch (e) {}
+      if (last && Date.now() - last > IDLE_MINUTES * 60000) {
+        logout();
+        Swal.fire({ icon: 'info', title: 'Signed out', text: 'You were signed out after ' + IDLE_MINUTES + ' minutes without use. Sign in again to continue.', confirmButtonColor: '#1E2761' });
+      }
+    };
+    check(); mark();
+    const evs = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+    evs.forEach(e => window.addEventListener(e, mark, { passive: true }));
+    const t = setInterval(check, 30000);
+    const vis = () => { if (document.visibilityState === 'visible') check(); };
+    document.addEventListener('visibilitychange', vis); window.addEventListener('focus', vis);
+    return () => { evs.forEach(e => window.removeEventListener(e, mark)); clearInterval(t); document.removeEventListener('visibilitychange', vis); window.removeEventListener('focus', vis); };
+  }, [me]);
+}
+
 /* ---------- helpers ---------- */
 /* ---------- cloud adapter: every action is a secure database function ---------- */
 const FM_CFG = window.HAYMEDICS_CONFIG || {};
 // accept a URL pasted with extra parts (e.g. .../rest/v1/): keep only https://<project>.supabase.co
 try { if (FM_CFG.supabaseUrl && !/YOUR-/.test(FM_CFG.supabaseUrl)) FM_CFG.supabaseUrl = new URL(String(FM_CFG.supabaseUrl).trim()).origin; } catch (e) {}
 const sb = (window.supabase && FM_CFG.supabaseUrl && FM_CFG.supabaseKey && !/YOUR-/.test(FM_CFG.supabaseUrl + FM_CFG.supabaseKey))
-  ? window.supabase.createClient(FM_CFG.supabaseUrl, FM_CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
+  ? window.supabase.createClient(FM_CFG.supabaseUrl, FM_CFG.supabaseKey, { auth: { persistSession: true, storage: window.sessionStorage, autoRefreshToken: true, detectSessionInUrl: true } })
   : null;
 // "Forgot password" email link: Supabase brings the user back here signed in for recovery; ask for the new password.
 if (sb) sb.auth.onAuthStateChange(function (event) {
@@ -339,7 +367,7 @@ if (sb) sb.auth.onAuthStateChange(function (event) {
 });
 const NOT_CONFIGURED = { success: false, message: 'This copy of the app is not connected to a database yet. Put your Supabase URL and key in config.js.' };
 const OFFLINE = { success: false, message: 'Cannot reach the cloud database. Check the internet connection and try again.' };
-function signedOutNow() { try { localStorage.removeItem('fm_me'); } catch (e) {} if (window.__onSignedOut) window.__onSignedOut(); }
+function signedOutNow() { try { sessionStorage.removeItem('fm_me'); } catch (e) {} if (window.__onSignedOut) window.__onSignedOut(); }
 async function rpc(name, params) {
   if (!sb) return NOT_CONFIGURED;
   try {
@@ -2215,7 +2243,7 @@ function ServerCard({ me }) {
 
 /* ---------- App shell ---------- */
 function App() {
-  const [me, setMe] = useState(() => { try { return JSON.parse(localStorage.getItem('fm_me') || 'null'); } catch (e) { return null; } });
+  const [me, setMe] = useState(() => { try { return JSON.parse(sessionStorage.getItem('fm_me') || 'null'); } catch (e) { return null; } });
   const [cfg, setCfg] = useState({ appName: 'HayMedics', facilityName: 'HayMedics Academy', currency: '₦', taxPercent: 0, tagline: 'Pharmacy POS & Management System', watchword: 'Data · Research · Innovation' });
   const [stores, setStores] = useState([]);
   const [store, setStore] = useState('All');
@@ -2227,11 +2255,12 @@ function App() {
   useEffect(() => { if (me) loadCfg(); }, [me]);
   const reloadStores = () => { if (me) serverCall('getStores', me.id, me.role).then(r => { if (r && r.success) setStores(r.data); }); };
   useEffect(() => { reloadStores(); }, [me]);
-  const onLogin = u => { setMe(u); localStorage.setItem('fm_me', JSON.stringify(u)); };
+  const onLogin = u => { setMe(u); sessionStorage.setItem('fm_me', JSON.stringify(u)); };
   window.__onSignedOut = () => { setMe(null); setActive('dashboard'); };
-  const logout = () => { if (sb) sb.auth.signOut().catch(() => {}); setMe(null); localStorage.removeItem('fm_me'); setActive('dashboard'); };
+  const logout = () => { if (sb) sb.auth.signOut().catch(() => {}); setMe(null); sessionStorage.removeItem('fm_me'); setActive('dashboard'); };
   const go = k => { setActive(k); setSideOpen(false); };
   window.__go = go;
+  useIdleSignOut(me, logout);
   if (!sb) return /*#__PURE__*/React.createElement("div", { style: { maxWidth: '560px', margin: '60px auto', padding: '24px', background: '#fff', border: '1px solid var(--line)', borderRadius: '14px' } },
     /*#__PURE__*/React.createElement("h2", { style: { color: 'var(--primary)', marginBottom: '10px' } }, "Almost there"),
     /*#__PURE__*/React.createElement("p", null, "This copy of HayMedics is not connected to a database yet. Open config.js, paste your Supabase Project URL and publishable (anon) key, save, and reload this page. The setup guide, step 4, shows where to find them."));
