@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Deployment · HayMedics Pharmacy &amp; Supermarket POS</title>
+<meta name="description" content="Send the details needed to set up HayMedics POS for your pharmacy, supermarket or shop: business name, receipt details, staff, branches and branding.">
+<meta property="og:title" content="Request Deployment · HayMedics POS">
+<meta property="og:description" content="Fill in your business, receipt, staff and branding details, and we'll set up your system.">
+<meta property="og:image" content="https://haymedicsacademy.com/software/img/dashboard.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M5 42 Q50 8 50 8 Q50 8 95 42 Q50 28 50 28 Q50 28 5 42 Z' fill='%23F9A825'/%3E%3Crect x='18' y='48' width='14' height='44' fill='%233458A8'/%3E%3Crect x='43' y='48' width='14' height='44' fill='%233458A8'/%3E%3Crect x='68' y='48' width='14' height='44' fill='%233458A8'/%3E%3Crect x='18' y='48' width='64' height='12' fill='%233458A8'/%3E%3C/svg%3E">
+<style>
+:root{--royal:#3458A8;--navy:#1A1464;--deep:#0E1240;--orange:#F9A825;--ink:#23274A;--mist:#F5F7FC;--line:#DDE4F2;--green:#1FA971;--red:#D9473F;--muted:#6A7099}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--mist);line-height:1.6}
+h1,h2,h3{font-family:'Archivo',sans-serif;color:var(--navy);line-height:1.15}
+a{color:var(--royal)}
+nav{position:fixed;top:10px;left:0;right:0;z-index:60;padding:0 12px;pointer-events:none}
+.nav-inner{pointer-events:auto;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 7px 7px 18px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 28px rgba(14,18,64,.16)}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Archivo';font-weight:800;color:var(--navy);font-size:1rem;white-space:nowrap;text-decoration:none}
+.brand svg{width:26px;height:26px;flex:none}.brand b{color:var(--royal)}
+nav .btn{padding:8px 16px;font-size:.85rem;white-space:nowrap}
+@media(max-width:400px){.brand .soft{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:1rem;border:2px solid transparent;cursor:pointer;font-family:'Inter';text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--royal);color:#fff}
+.btn-wa{background:#25D366;color:#fff}
+.btn-orange{background:var(--orange);color:var(--deep)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-sm{padding:8px 16px;font-size:.88rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.head{padding:96px 0 26px}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--royal)}
+.head h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900;margin:10px 0 14px}
+.head p{font-size:1.08rem;color:#4A4F72;max-width:700px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.info div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.info b{display:block;color:var(--navy);margin-bottom:4px;font-family:'Archivo'}
+.info span{font-size:.94rem;color:#4A4F72}
+@media(max-width:700px){.info{grid-template-columns:1fr}}
+
+.formcard{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 40px rgba(26,20,100,.07);margin-bottom:40px;overflow:hidden}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:22px 22px 18px;border-bottom:1px solid var(--line);background:#FBFCFF}
+.st{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;background:none;border:0;font-family:inherit}
+.st i{font-style:normal;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;border:2px solid var(--line);color:var(--muted);background:#fff}
+.st span{font-size:.78rem;font-weight:600;color:var(--muted);line-height:1.2}
+.st.on i{border-color:var(--royal);color:var(--royal);box-shadow:0 0 0 5px rgba(52,88,168,.12)}
+.st.on span{color:var(--royal)}
+.st.done i{background:var(--green);border-color:var(--green);color:#fff}
+.st.done span{color:var(--ink)}
+@media(max-width:600px){.st span{display:none}.steps{padding:16px}}
+.bar{height:5px;background:var(--line)}.bar div{height:100%;background:var(--orange);width:0;transition:width .3s}
+
+.pane{display:none;padding:30px 30px 10px}
+.pane.on{display:block}
+.pane h2{font-size:1.7rem;margin-bottom:6px}
+.pane .lead{color:var(--muted);margin-bottom:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}.pane{padding:24px 18px 6px}}
+.f{margin-bottom:20px}
+.f>label,.f>.lbl{display:block;font-weight:600;margin-bottom:7px;color:var(--ink)}
+.f>label small,.f>.lbl small{font-weight:500;color:var(--muted)}
+.req{color:var(--red)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font-size:1rem;font-family:inherit;color:var(--ink);background:#fff}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--royal)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+.bad input,.bad select,.bad textarea{border-color:var(--red)}
+.bad .err{display:block}
+.err{display:none;color:var(--red);font-size:.85rem;margin-top:5px}
+.opts{display:grid;gap:10px}
+.opts.cols2{grid-template-columns:1fr 1fr}.opts.cols3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:600px){.opts.cols2,.opts.cols3{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;background:#fff}
+.opt input{width:20px;height:20px;accent-color:var(--royal);flex:none}
+.opt:has(input:checked){border-color:var(--royal);background:#F1F5FF}
+.opt b{display:block;font-size:.98rem}.opt small{color:var(--muted);font-size:.84rem}
+.sub{font-family:'Archivo';font-size:1.1rem;color:var(--navy);margin:8px 0 14px;padding-top:14px;border-top:1px dashed var(--line)}
+.colors{display:flex;gap:16px;flex-wrap:wrap}
+.colors label{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:600}
+.colors input[type=color]{width:44px;height:34px;border:0;background:none;cursor:pointer}
+
+/* receipt preview */
+.rc-wrap{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+@media(max-width:820px){.rc-wrap{grid-template-columns:1fr}}
+.receipt{position:sticky;top:84px;background:#fff;border:1px solid #ddd;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:18px 16px 22px;font-family:'Courier New',monospace;font-size:12.5px;color:#111;margin:0 auto;width:302px}
+.receipt.w58{width:220px;font-size:11px}
+.receipt .c{text-align:center}
+.receipt .nm{font-weight:700;font-size:15px;font-family:Inter,sans-serif}
+.receipt .rg{font-size:11px}
+.receipt hr{border:0;border-top:1px dashed #999;margin:8px 0}
+.receipt .ln{display:flex;justify-content:space-between;gap:8px}
+.receipt .tt{font-weight:700;font-size:14px}
+.receipt .nt i,.receipt .nt b{display:block}
+.receipt .logo{width:54px;height:54px;border-radius:10px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;background:#f2f2f2;color:#999;font-size:10px;overflow:hidden}
+.receipt .logo img{width:100%;height:100%;object-fit:contain}
+.prev-cap{text-align:center;font-size:.82rem;color:var(--muted);margin-top:10px}
+
+.nav-btns{display:flex;justify-content:space-between;gap:12px;padding:18px 30px 28px;border-top:1px solid var(--line);margin-top:10px}
+@media(max-width:700px){.nav-btns{padding:16px 18px 22px}}
+.saved{font-size:.82rem;color:var(--green);text-align:center;padding-bottom:16px}
+
+/* review */
+.rv{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.rv h3{font-size:1rem;background:#F1F5FF;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.rv h3 button{font-size:.82rem;background:none;border:0;color:var(--royal);font-weight:700;cursor:pointer}
+.rv table{width:100%;border-collapse:collapse;font-size:.93rem}
+.rv td{padding:8px 16px;border-top:1px solid var(--mist);vertical-align:top}
+.rv td:first-child{width:38%;color:var(--muted)}
+.rv td:last-child{white-space:pre-wrap;word-break:break-word}
+.send{background:var(--deep);color:#fff;border-radius:20px;padding:24px;margin:8px 0 18px}
+.send h3{color:#fff;margin-bottom:6px}
+.send p{color:#C9D1F2;font-size:.95rem;margin-bottom:16px}
+.send .btns{display:flex;flex-wrap:wrap;gap:10px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0 18px;font-size:.95rem}
+.consent input{width:20px;height:20px;margin-top:3px;accent-color:var(--royal);flex:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:10px 20px 40px}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M5 42 Q50 8 50 8 Q50 8 95 42 Q50 28 50 28 Q50 28 5 42 Z" fill="#F9A825"/><rect x="18" y="48" width="14" height="44" fill="#3458A8"/><rect x="43" y="48" width="14" height="44" fill="#3458A8"/><rect x="68" y="48" width="14" height="44" fill="#3458A8"/><rect x="18" y="48" width="64" height="12" fill="#3458A8"/></svg>
+    <span><b>Hay</b>Medics<span class="soft"> Software</span></span>
+  </a>
+  <a class="btn btn-primary btn-sm" href="https://haymedicsacademy.com/pharmacy/" target="_blank" rel="noopener">See live demo</a>
+</div></nav>
+
+<div class="wrap head">
+  <span class="kicker">Business onboarding</span>
+  <h1>Request deployment</h1>
+  <p>Tell us about your business, receipts, staff and branding. We use these details to turn the demo into <b>your own system</b>: your name on every screen and receipt, your branches, your staff logins and your products.</p>
+  <div class="info">
+    <div><b>What this form produces</b><span>A setup brief with your contact, business and receipt details, branches, staff accounts, product list status and branding.</span></div>
+    <div><b>How it's sent</b><span>On the last step you send it to us on WhatsApp or by email, so you keep a copy. There's no payment on this page; we confirm the price and plan with you first.</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="formcard">
+  <div class="steps" id="steps"></div>
+  <div class="bar"><div id="barFill"></div></div>
+  <form id="frm" novalidate autocomplete="on">
+
+  <!-- 1 CONTACT -->
+  <div class="pane" data-title="Contact">
+    <h2>Your details</h2>
+    <p class="lead">Who we're speaking with, and how to reach you.</p>
+    <div class="grid2">
+      <div class="f"><label>Full name <span class="req">*</span></label><input type="text" name="c_name" required placeholder="e.g. Pharm. Amina Bello"><span class="err">Please enter your name.</span></div>
+      <div class="f"><label>Your position <span class="req">*</span></label>
+        <select name="c_position" required><option value="">Select position</option><option>Owner / CEO</option><option>Superintendent pharmacist</option><option>Pharmacist</option><option>Manager</option><option>Accountant</option><option>Other</option></select><span class="err">Please choose your position.</span></div>
+      <div class="f"><label>Phone number <span class="req">*</span></label><input type="tel" name="c_phone" required placeholder="+234 800 000 0000"><span class="err">Please enter a phone number.</span></div>
+      <div class="f"><label>WhatsApp number <small>(if different)</small></label><input type="tel" name="c_whatsapp" placeholder="+234 800 000 0000"></div>
+      <div class="f"><label>Email address <span class="req">*</span></label><input type="email" name="c_email" required placeholder="you@business.com"><span class="err">Please enter a valid email.</span></div>
+      <div class="f"><label>How did you hear about us?</label>
+        <select name="c_source"><option value="">Select one</option><option>Facebook / Instagram</option><option>WhatsApp</option><option>A colleague or friend</option><option>Pharmacists' meeting</option><option>Google</option><option>Other</option></select></div>
+    </div>
+    <div class="f"><span class="lbl">Are you the decision maker? <span class="req">*</span></span>
+      <div class="opts cols3" data-req="c_decision">
+        <label class="opt"><input type="radio" name="c_decision" value="Yes"><b>Yes</b></label>
+        <label class="opt"><input type="radio" name="c_decision" value="No"><b>No</b></label>
+        <label class="opt"><input type="radio" name="c_decision" value="Shared decision"><b>Shared decision</b></label>
+      </div><span class="err">Please choose one.</span></div>
+  </div>
+
+  <!-- 2 BUSINESS -->
+  <div class="pane" data-title="Business">
+    <h2>Your business</h2>
+    <p class="lead">These replace the HayMedics demo name and details on every screen and receipt.</p>
+    <div class="f"><span class="lbl">Type of business <span class="req">*</span></span>
+      <div class="opts cols2" data-req="b_type">
+        <label class="opt"><input type="radio" name="b_type" value="Pharmacy"><span><b>Pharmacy</b><small>Batches and expiry dates</small></span></label>
+        <label class="opt"><input type="radio" name="b_type" value="Supermarket"><span><b>Supermarket</b><small>Groceries and provisions</small></span></label>
+        <label class="opt"><input type="radio" name="b_type" value="Pharmacy + supermarket"><span><b>Pharmacy + supermarket</b><small>Both under one roof</small></span></label>
+        <label class="opt"><input type="radio" name="b_type" value="Other shop"><span><b>Other shop</b><small>Any business that sells products</small></span></label>
+      </div><span class="err">Please choose one.</span></div>
+    <div class="grid2">
+      <div class="f"><label>Registered business name <span class="req">*</span></label><input type="text" name="b_name" required placeholder="e.g. Bello Pharmacy &amp; Stores Ltd" data-pv="b_name"><div class="hint">Printed at the top of receipts.</div><span class="err">Please enter the business name.</span></div>
+      <div class="f"><label>Short name for the app <small>(optional)</small></label><input type="text" name="b_short" placeholder="e.g. Bello Pharmacy" maxlength="30"><div class="hint">Shown on the sign-in page and menu.</div></div>
+      <div class="f"><label>Registration number <small>(RC / BN, optional)</small></label><input type="text" name="b_reg" placeholder="e.g. RC 1234567" data-pv="b_reg"><div class="hint">Shown under your name on receipts. Leave blank to hide it.</div></div>
+      <div class="f"><label>Business phone <span class="req">*</span></label><input type="tel" name="b_phone" required placeholder="0800 000 0000" data-pv="b_phone"><div class="hint">Printed on receipts.</div><span class="err">Please enter the business phone.</span></div>
+      <div class="f"><label>Second phone <small>(optional)</small></label><input type="tel" name="b_phone2" placeholder="0800 000 0000" data-pv="b_phone2"></div>
+      <div class="f"><label>Business email <small>(optional)</small></label><input type="email" name="b_email" placeholder="info@business.com" data-pv="b_email"></div>
+    </div>
+    <div class="f"><label>Full address <span class="req">*</span></label><input type="text" name="b_address" required placeholder="e.g. 12 Taiwo Road, opposite First Bank" data-pv="b_address"><span class="err">Please enter the address.</span></div>
+    <div class="grid2">
+      <div class="f"><label>City / town <span class="req">*</span></label><input type="text" name="b_city" required placeholder="e.g. Ilorin" data-pv="b_city"><span class="err">Please enter the city.</span></div>
+      <div class="f"><label>State <span class="req">*</span></label><select name="b_state" required data-pv="b_state"><option value="">Select state</option></select><span class="err">Please choose the state.</span></div>
+      <div class="f"><label>Tagline <small>(optional)</small></label><input type="text" name="b_tagline" placeholder="e.g. Your one-stop health shop" maxlength="80"><div class="hint">Shown on the sign-in page.</div></div>
+      <div class="f"><label>Slogan / watchword <small>(optional)</small></label><input type="text" name="b_watchword" placeholder="e.g. Your health, our priority" maxlength="80"></div>
+      <div class="f"><label>Website or social media <small>(optional)</small></label><input type="text" name="b_web" placeholder="e.g. instagram.com/bellopharmacy"></div>
+    </div>
+  </div>
+
+  <!-- 3 RECEIPT -->
+  <div class="pane" data-title="Receipt">
+    <h2>Your receipt</h2>
+    <p class="lead">Watch the sample receipt change as you type.</p>
+    <div class="rc-wrap">
+      <div>
+        <div class="f"><span class="lbl">Receipt printer paper width</span>
+          <div class="opts cols3">
+            <label class="opt"><input type="radio" name="r_width" value="80mm" checked><span><b>80 mm</b><small>Standard</small></span></label>
+            <label class="opt"><input type="radio" name="r_width" value="58mm"><span><b>58 mm</b><small>Small printer</small></span></label>
+            <label class="opt"><input type="radio" name="r_width" value="Not sure / no printer yet"><span><b>Not sure</b><small>Or no printer yet</small></span></label>
+          </div></div>
+        <div class="f"><label>Notes at the bottom of the receipt <small>(one per line)</small></label>
+          <textarea name="r_notes" placeholder="Thank you for your patronage!&#10;Drugs sold in good condition are not returnable.&#10;Pay to: Bello Pharmacy Ltd, 0123456789, First Bank" data-pv="r_notes"></textarea>
+          <div class="hint">Line 1 prints in italics and line 2 in bold. Bank details for transfers can go here too.</div></div>
+        <div class="grid2">
+          <div class="f"><label>Tax / VAT on sales (%)</label><input type="number" name="r_tax" min="0" max="100" step="0.5" value="0" data-pv="r_tax"><div class="hint">Leave 0 if you don't add tax.</div></div>
+          <div class="f"><span class="lbl">Payment methods you accept</span>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="r_pay" value="Cash" checked><b>Cash</b></label>
+              <label class="opt"><input type="checkbox" name="r_pay" value="Bank transfer" checked><b>Bank transfer</b></label>
+              <label class="opt"><input type="checkbox" name="r_pay" value="POS card" checked><b>POS card</b></label>
+            </div></div>
+        </div>
+        <div class="f"><span class="lbl">Do you have a receipt printer?</span>
+          <div class="opts cols3">
+            <label class="opt"><input type="radio" name="r_printer" value="Yes"><b>Yes</b></label>
+            <label class="opt"><input type="radio" name="r_printer" value="No, I need advice"><b>No, advise me</b></label>
+            <label class="opt"><input type="radio" name="r_printer" value="No receipts needed"><b>Not needed</b></label>
+          </div></div>
+      </div>
+      <div>
+        <div class="receipt" id="rcpt"></div>
+        <p class="prev-cap">Sample receipt with your details</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 SHOP & STAFF -->
+  <div class="pane" data-title="Shop &amp; staff">
+    <h2>Branches, staff and products</h2>
+    <p class="lead">We create your stores, staff logins and opening stock from this.</p>
+    <div class="grid2">
+      <div class="f"><label>Number of branches / stores <span class="req">*</span></label><input type="number" name="s_branches" min="1" value="1" required><span class="err">Enter at least 1.</span></div>
+      <div class="f"><label>Average sales a day <small>(all branches)</small></label>
+        <select name="s_sales"><option value="">Select</option><option>Under 50</option><option>50–200</option><option>200–500</option><option>500–1,000</option><option>Over 1,000</option></select></div>
+    </div>
+    <div class="f"><label>Branch names and locations</label><textarea name="s_branchlist" placeholder="Main Pharmacy – Taiwo Road, Ilorin&#10;Branch 2 – Tanke, Ilorin&#10;Store room – behind main shop"></textarea><div class="hint">One per line. A store room or warehouse counts as a store.</div></div>
+    <div class="f"><label>Owner's login email <span class="req">*</span></label><input type="email" name="s_admin" required placeholder="owner@gmail.com"><div class="hint">The Admin account. Only this account sees cost prices, profit and settings. You choose the password yourself at setup.</div><span class="err">Please enter a valid email.</span></div>
+    <div class="f"><label>Staff who will use the system</label><textarea name="s_staff" placeholder="Pharm. Musa Ade – Pharmacist – 0803 000 0000&#10;Grace Okon – Dispenser / cashier – grace@gmail.com&#10;Tunde – Store manager"></textarea>
+      <div class="hint">One per line: name, role and phone or email. Roles: Pharmacist (sells and manages stock), Dispenser (sells only), Store Manager (stock only, cannot sell). Don't send passwords.</div></div>
+    <p class="sub">Your products</p>
+    <div class="grid2">
+      <div class="f"><label>About how many products do you sell?</label>
+        <select name="s_products"><option value="">Select</option><option>Under 200</option><option>200–500</option><option>500–1,000</option><option>1,000–3,000</option><option>Over 3,000</option></select></div>
+      <div class="f"><label>Where is your product list now?</label>
+        <select name="s_list"><option value="">Select</option><option>Excel / spreadsheet</option><option>Another software (can export)</option><option>Notebook / paper only</option><option>No list yet</option></select></div>
+    </div>
+    <div class="f"><span class="lbl">Will your list include cost prices and expiry dates?</span>
+      <div class="opts cols3">
+        <label class="opt"><input type="radio" name="s_costs" value="Cost prices and expiry dates"><b>Both</b></label>
+        <label class="opt"><input type="radio" name="s_costs" value="Selling prices only"><b>Selling prices only</b></label>
+        <label class="opt"><input type="radio" name="s_costs" value="Not sure"><b>Not sure</b></label>
+      </div><div class="hint">Cost prices let the system show your profit. Expiry dates let it block expired stock.</div></div>
+    <p class="sub">Shop rules <small style="font-family:Inter;font-weight:500;color:var(--muted)">(you can change these later)</small></p>
+    <div class="grid2">
+      <div class="f"><label>Biggest discount staff can give without the owner (%)</label><input type="number" name="s_discount" min="0" max="100" placeholder="e.g. 5"></div>
+      <div class="f"><label>Days a credit customer has to pay</label><input type="number" name="s_credit" min="0" placeholder="e.g. 30"></div>
+      <div class="f"><label>WhatsApp number for customer thank-you messages <small>(optional)</small></label><input type="tel" name="s_wa" placeholder="0800 000 0000"></div>
+    </div>
+  </div>
+
+  <!-- 5 SETUP & BRANDING -->
+  <div class="pane" data-title="Setup &amp; branding">
+    <h2>Setup and branding</h2>
+    <p class="lead">How you'd like it delivered, and how it should look.</p>
+    <div class="f"><span class="lbl">What would you like? <span class="req">*</span></span>
+      <div class="opts cols2" data-req="p_package">
+        <label class="opt"><input type="radio" name="p_package" value="Full setup (offline + cloud sync, installed for me)"><span><b>Full setup</b><small>Offline + Cloud Sync, installed and staff trained</small></span></label>
+        <label class="opt"><input type="radio" name="p_package" value="Code + installation guide (I install it)"><span><b>Code + installation guide</b><small>You or your developer install it</small></span></label>
+      </div><span class="err">Please choose one.</span></div>
+    <div class="grid2">
+      <div class="f"><span class="lbl">How would you like to pay?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="p_pay" value="Pay in full"><b>Pay in full</b></label>
+          <label class="opt"><input type="radio" name="p_pay" value="Instalments"><b>Instalments</b></label>
+          <label class="opt"><input type="radio" name="p_pay" value="Discuss with me"><b>Let's discuss</b></label>
+        </div></div>
+      <div class="f"><span class="lbl">Setup <span class="req">*</span></span>
+        <div class="opts" data-req="p_mode">
+          <label class="opt"><input type="radio" name="p_mode" value="On-site visit"><b>Visit my shop</b></label>
+          <label class="opt"><input type="radio" name="p_mode" value="Remote (online)"><b>Remote, online</b></label>
+          <label class="opt"><input type="radio" name="p_mode" value="Either is fine"><b>Either is fine</b></label>
+        </div><span class="err">Please choose one.</span></div>
+    </div>
+    <p class="sub">Equipment</p>
+    <div class="grid2">
+      <div class="f"><label>Shop computer</label>
+        <select name="p_laptop"><option value="">Select</option><option>I have a Windows laptop</option><option>I have a Windows desktop</option><option>I have a Mac</option><option>I need advice on what to buy</option></select></div>
+      <div class="f"><label>Wi-Fi router in the shop</label>
+        <select name="p_router"><option value="">Select</option><option>Yes</option><option>No, I need advice</option></select><div class="hint">Lets staff phones sell without data.</div></div>
+      <div class="f"><label>Gmail for the cloud account <small>(for Cloud Sync)</small></label><input type="email" name="p_gmail" placeholder="business@gmail.com"><div class="hint">The free cloud account is opened in your name with this Gmail.</div></div>
+      <div class="f"><label>Preferred start date</label><input type="date" name="p_date"></div>
+    </div>
+    <p class="sub">Branding</p>
+    <div class="f"><span class="lbl">Your logo</span>
+      <div class="opts cols3">
+        <label class="opt"><input type="radio" name="p_logo" value="I have a logo (will send it)"><b>I have a logo</b></label>
+        <label class="opt"><input type="radio" name="p_logo" value="Use my business name only"><b>Name only</b></label>
+        <label class="opt"><input type="radio" name="p_logo" value="I need a simple logo"><b>I need one</b></label>
+      </div>
+      <div class="hint">Pick your logo below to see it on the sample receipt. Send the file on WhatsApp or by email after you submit; it can't be attached here.</div>
+      <input type="file" id="logoFile" accept="image/*" style="margin-top:10px"></div>
+    <div class="f"><span class="lbl">Brand colours</span>
+      <div class="colors">
+        <label><input type="color" name="p_c1" value="#3458A8"> Main colour</label>
+        <label><input type="color" name="p_c2" value="#F9A825"> Accent colour</label>
+        <label class="opt" style="padding:8px 12px"><input type="checkbox" name="p_cdefault" value="yes"> Use HayMedics blue and gold</label>
+      </div></div>
+    <div class="f"><label>Anything else we should know?</label><textarea name="p_notes" placeholder="e.g. We also sell provisions; we want separate reports for each branch; staff change every shift…"></textarea></div>
+  </div>
+
+  <!-- 6 REVIEW -->
+  <div class="pane" data-title="Review &amp; send">
+    <h2>Review and send</h2>
+    <p class="lead">Check your details, then send them on WhatsApp or by email.</p>
+    <div id="review"></div>
+    <label class="consent"><input type="checkbox" id="agree"> <span>I agree that HayMedics may use these details only to set up and support my system. Nothing is paid on this page.</span></label>
+    <div class="send">
+      <h3>Send your request</h3>
+      <p>WhatsApp opens with your details ready to send. Email works too. After sending, attach your logo and product list (Excel) in the same chat or email.</p>
+      <div class="btns">
+        <button type="button" class="btn btn-wa" id="sendWa" disabled>Send on WhatsApp</button>
+        <button type="button" class="btn btn-orange" id="sendMail" disabled>Send by email</button>
+        <button type="button" class="btn btn-ghost" id="copyIt">Copy details</button>
+        <button type="button" class="btn btn-ghost" id="dlIt">Download a copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button type="button" class="btn btn-ghost" id="back">← Back</button>
+    <button type="button" class="btn btn-primary" id="next">Continue →</button>
+  </div>
+  <div class="saved" id="saved"></div>
+  </form>
+</div>
+</div>
+
+<footer>Questions? WhatsApp <a href="https://wa.me/2348107820971">+234 810 782 0971</a> · <a href="mailto:haymedicsacademy@gmail.com">haymedicsacademy@gmail.com</a> · <a href="../">Back to HayMedics Software</a></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const WA='2348107820971', MAIL='haymedicsacademy@gmail.com', KEY='hm_deploy_v1';
+const STATES=['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT Abuja','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara','Outside Nigeria'];
+const frm=document.getElementById('frm');
+const st=frm.querySelector('[name=b_state]');
+STATES.forEach(s=>{const o=document.createElement('option');o.textContent=s;st.appendChild(o);});
+const panes=[...frm.querySelectorAll('.pane')];
+const stepsEl=document.getElementById('steps');
+let cur=0, logoURL='';
+
+panes.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='st';b.innerHTML='<i>'+(i+1)+'</i><span>'+p.dataset.title+'</span>';b.onclick=()=>{if(i<=maxReached())go(i);};stepsEl.appendChild(b);});
+function maxReached(){let m=0;for(let i=0;i<panes.length;i++){if(i===0||validPane(i-1,false))m=i;else break;}return m;}
+
+function go(i,noScroll){
+  cur=i; panes.forEach((p,k)=>p.classList.toggle('on',k===i));
+  [...stepsEl.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);});
+  document.getElementById('barFill').style.width=((i)/(panes.length-1)*100)+'%';
+  document.getElementById('back').style.visibility=i===0?'hidden':'visible';
+  const nx=document.getElementById('next'); nx.style.display=i===panes.length-1?'none':'';
+  if(i===panes.length-1) buildReview();
+  if(i===2) drawReceipt();
+  if(!noScroll) frm.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function val(name){const els=frm.querySelectorAll('[name="'+name+'"]');if(!els.length)return'';const e=els[0];
+  if(e.type==='radio'){const c=frm.querySelector('[name="'+name+'"]:checked');return c?c.value:'';}
+  if(e.type==='checkbox'){return [...els].filter(x=>x.checked).map(x=>x.value).join(', ');}
+  return (e.value||'').trim();}
+
+function validPane(i,show){
+  let ok=true; const p=panes[i];
+  p.querySelectorAll('[required]').forEach(el=>{
+    const f=el.closest('.f'); let good=!!el.value.trim();
+    if(good&&el.type==='email') good=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    if(good&&el.type==='number') good=Number(el.value)>=Number(el.min||0)&&el.value!=='';
+    if(show&&f) f.classList.toggle('bad',!good); if(!good) ok=false;});
+  p.querySelectorAll('[data-req]').forEach(g=>{const f=g.closest('.f');const good=!!val(g.dataset.req);if(show&&f)f.classList.toggle('bad',!good);if(!good)ok=false;});
+  p.querySelectorAll('input[type=email]:not([required])').forEach(el=>{const f=el.closest('.f');const v=el.value.trim();const good=!v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);if(show&&f)f.classList.toggle('bad',!good);if(!good)ok=false;});
+  return ok;}
+
+document.getElementById('next').onclick=()=>{
+  if(!validPane(cur,true)){const b=panes[cur].querySelector('.bad');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});toast('Please complete the highlighted fields');return;}
+  go(cur+1);};
+document.getElementById('back').onclick=()=>go(Math.max(0,cur-1));
+frm.addEventListener('input',e=>{const f=e.target.closest('.f');if(f&&f.classList.contains('bad'))validPane(cur,true);save();if(cur===2)drawReceipt();});
+frm.addEventListener('change',()=>{save();if(cur===2)drawReceipt();});
+
+/* receipt preview */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'₦'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function drawReceipt(){
+  const r=document.getElementById('rcpt'); const w=val('r_width');
+  r.className='receipt'+(w==='58mm'?' w58':'');
+  const name=val('b_name')||'Your Business Name', reg=val('b_reg');
+  const addr=[val('b_address'),val('b_city'),val('b_state')].filter(Boolean).join(', ')||'Your address';
+  const ph=[val('b_phone'),val('b_phone2')].filter(Boolean).join(' / ')||'Your phone';
+  const tax=Math.max(0,Number(val('r_tax'))||0);
+  const items=[['Paracetamol 500mg',2,300],['Vitamin C syrup',1,1200],['Amoxicillin 500mg cap',1,2500]];
+  const sub=items.reduce((a,x)=>a+x[1]*x[2],0), tx=Math.round(sub*tax)/100;
+  const notes=(val('r_notes')||'Thank you for your patronage!').split('\n').filter(x=>x.trim()).slice(0,6);
+  const d=new Date();
+  r.innerHTML=
+   '<div class="logo">'+(logoURL&&val('p_logo')!=='Use my business name only'?'<img src="'+logoURL+'" alt="">':'LOGO')+'</div>'+
+   '<div class="c nm">'+esc(name)+'</div>'+(reg?'<div class="c rg">'+esc(reg)+'</div>':'')+
+   '<div class="c">'+esc(addr)+'</div><div class="c">Tel: '+esc(ph)+'</div>'+(val('b_email')?'<div class="c">'+esc(val('b_email'))+'</div>':'')+
+   '<hr><div class="ln"><span>RCPT-2027-00001</span><span>'+d.toLocaleDateString('en-GB')+'</span></div><div>Cashier: Grace</div><hr>'+
+   items.map(x=>'<div>'+esc(x[0])+'</div><div class="ln"><span>'+x[1]+' × '+money(x[2])+'</span><span>'+money(x[1]*x[2])+'</span></div>').join('')+
+   '<hr><div class="ln"><span>Subtotal</span><span>'+money(sub)+'</span></div>'+(tax?'<div class="ln"><span>Tax ('+tax+'%)</span><span>'+money(tx)+'</span></div>':'')+
+   '<div class="ln tt"><span>TOTAL</span><span>'+money(sub+tx)+'</span></div><div class="ln"><span>Paid: Transfer</span><span>'+money(sub+tx)+'</span></div><hr>'+
+   '<div class="c nt">'+notes.map((n,i)=>i===0?'<i>'+esc(n)+'</i>':i===1?'<b>'+esc(n)+'</b>':'<span style="display:block">'+esc(n)+'</span>').join('')+'</div>';
+}
+document.getElementById('logoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{logoURL=rd.result;const r=frm.querySelector('[name=p_logo][value^="I have"]');if(r)r.checked=true;drawReceipt();toast('Logo added to the preview. Remember to send the file after you submit.');};rd.readAsDataURL(f);});
+
+/* the brief */
+const SECTIONS=[
+ ['Contact',[['Name','c_name'],['Position','c_position'],['Phone','c_phone'],['WhatsApp','c_whatsapp'],['Email','c_email'],['Decision maker','c_decision'],['Heard about us','c_source']]],
+ ['Business',[['Type','b_type'],['Registered name','b_name'],['Short app name','b_short'],['Registration no.','b_reg'],['Address','b_address'],['City','b_city'],['State','b_state'],['Business phone','b_phone'],['Second phone','b_phone2'],['Business email','b_email'],['Tagline','b_tagline'],['Watchword','b_watchword'],['Website / social','b_web']]],
+ ['Receipt',[['Paper width','r_width'],['Receipt notes','r_notes'],['Tax %','r_tax'],['Payment methods','r_pay'],['Has receipt printer','r_printer']]],
+ ['Shop & staff',[['Branches','s_branches'],['Branch list','s_branchlist'],['Sales a day','s_sales'],['Owner login email','s_admin'],['Staff','s_staff'],['Number of products','s_products'],['Product list now','s_list'],['Cost prices / expiry','s_costs'],['Max discount without owner %','s_discount'],['Credit days','s_credit'],['WhatsApp for messages','s_wa']]],
+ ['Setup & branding',[['Package','p_package'],['Payment','p_pay'],['Setup','p_mode'],['Shop computer','p_laptop'],['Wi-Fi router','p_router'],['Gmail for cloud','p_gmail'],['Preferred start','p_date'],['Logo','p_logo'],['Colours','__colours'],['Other notes','p_notes']]]];
+function get(k){if(k==='__colours')return val('p_cdefault')?'HayMedics blue and gold':(val('p_c1')+' (main), '+val('p_c2')+' (accent)');return val(k);}
+function briefText(){
+  let t='*DEPLOYMENT REQUEST · HayMedics POS*\n';
+  SECTIONS.forEach(([h,rows])=>{t+='\n*'+h.toUpperCase()+'*\n';rows.forEach(([l,k])=>{const v=get(k);if(v){t+=(v.includes('\n')?l+':\n'+v:l+': '+v)+'\n';}});});
+  t+='\nSent from haymedicsacademy.com/software/deploy';
+  return t;}
+function buildReview(){
+  const box=document.getElementById('review');
+  box.innerHTML=SECTIONS.map(([h,rows],si)=>'<div class="rv"><h3>'+h+'<button type="button" data-go="'+si+'">Edit</button></h3><table>'+
+    rows.map(([l,k])=>{const v=get(k);return v?'<tr><td>'+l+'</td><td>'+esc(v)+'</td></tr>':'';}).join('')+'</table></div>').join('');
+  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));}
+const agree=document.getElementById('agree');
+agree.addEventListener('change',()=>{document.getElementById('sendWa').disabled=!agree.checked;document.getElementById('sendMail').disabled=!agree.checked;});
+document.getElementById('sendWa').onclick=()=>{window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(briefText()),'_blank','noopener');toast('WhatsApp is opening. Press send there.');};
+document.getElementById('sendMail').onclick=()=>{const subj='Deployment request: '+(val('b_name')||'New business');location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(briefText().replace(/\*/g,''));};
+document.getElementById('copyIt').onclick=async()=>{const t=briefText().replace(/\*/g,'');try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in WhatsApp or an email.');}catch(e){prompt('Copy your details:',t);}};
+document.getElementById('dlIt').onclick=()=>{const t=briefText().replace(/\*/g,'');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='Deployment request - '+((val('b_name')||'business').replace(/[^A-Za-z0-9 ._-]/g,''))+'.txt';a.click();};
+
+/* keep progress on this device */
+function save(){try{const d={};new FormData(frm).forEach((v,k)=>{if(typeof v!=='string')return;d[k]=d[k]!==undefined?[].concat(d[k],v):v;});localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('saved').textContent='Progress saved on this device';}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
+  frm.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(e=>{if(e.name in d){const v=[].concat(d[e.name]);e.checked=v.includes(e.value);}else if(e.type==='checkbox'&&e.name!=='r_pay'){e.checked=false;}});
+  Object.keys(d).forEach(k=>{const e=frm.querySelector('[name="'+k+'"]');if(e&&e.type!=='radio'&&e.type!=='checkbox'&&e.type!=='file')e.value=[].concat(d[k])[0];});
+  document.getElementById('saved').textContent='Your earlier answers were restored';}catch(e){}}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200);}
+load(); go(0,true); drawReceipt();
+})();
+</script>
+</body>
+</html>
