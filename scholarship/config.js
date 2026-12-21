@@ -17,7 +17,7 @@ window.HM_SCHOLAR = {
 
   // Web-app link (ends in /exec) of the "HayMedics Scholarship" Apps Script.
   // Leave "" until you have deployed it (see SETUP-SCHOLARSHIP.txt).
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxtdlMgDx5_gjWfqRNZudKKCMshfDrcbgOBaKiJXQYkITOvN99G55lqShzJXN6dh7cgyQ/exec",
 
   // Backup ways to pay when online payment fails
   whatsappNumber: "2348107820971",   // your WhatsApp, country code first, no + or spaces
