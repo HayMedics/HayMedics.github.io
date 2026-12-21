@@ -1,0 +1,35 @@
+/* ============================================================
+   HAYMEDICS SCHOLARSHIP · SETTINGS
+   Edit the values below, save, and upload this file again.
+   ============================================================ */
+window.HM_SCHOLAR = {
+  // Paystack PUBLIC key (starts pk_live_). Never put the secret key (sk_...) here.
+  paystackKey: "pk_live_dedcc409056ed7771da6e239323c5668c3c0ab04",
+
+  // Application fee in Naira. If you change it, change FEE_NGN in Scholarship.gs too.
+  feeNGN: 6900,
+
+  // Value of each course, used for the "worth" figures on the page
+  courseValueNGN: 20000,
+
+  // Meta (Facebook) Pixel ID. Leave "" to switch tracking off.
+  pixelId: "2574617329673139",
+
+  // Web-app link (ends in /exec) of the "HayMedics Scholarship" Apps Script.
+  // Leave "" until you have deployed it (see SETUP-SCHOLARSHIP.txt).
+  appsScriptUrl: "",
+
+  // Backup ways to pay when online payment fails
+  whatsappNumber: "2348107820971",   // your WhatsApp, country code first, no + or spaces
+  selarUrl: "https://selar.com/8397h7gi77",   // your Selar product link
+
+  // Each visitor's application window, and when it opens again on the same phone
+  windowHours: 24,
+  reopenAfterDays: 30,
+
+  // Where applicants write for payment or access problems
+  supportEmail: "haymedicsacademy@gmail.com",
+
+  // Leave false on the live site
+  preview: false
+};
