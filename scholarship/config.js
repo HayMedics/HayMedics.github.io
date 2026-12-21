@@ -12,8 +12,9 @@ window.HM_SCHOLAR = {
   // Value of each course, used for the "worth" figures on the page
   courseValueNGN: 20000,
 
-  // Meta (Facebook) Pixel ID. Leave "" to switch tracking off.
-  pixelId: "2574617329673139",
+  // Meta (Facebook) Pixel IDs, separated by a comma. Leave "" to switch tracking off.
+  // 2574617329673139 = HayMedics courses pixel · 987116174006028 = the ad account's pixel used by the scholarship ads
+  pixelId: "2574617329673139, 987116174006028",
 
   // Web-app link (ends in /exec) of the "HayMedics Scholarship" Apps Script.
   // Leave "" until you have deployed it (see SETUP-SCHOLARSHIP.txt).
