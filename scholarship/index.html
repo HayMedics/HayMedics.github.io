@@ -114,9 +114,6 @@ section{padding:64px 0}
 .facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));max-width:560px}
 .facts li{display:flex;gap:10px;align-items:center;font-size:15px;color:#E6EBFA}
 .facts svg{width:18px;height:18px;color:var(--gold);flex:0 0 18px}
-.closed{display:none;background:#FFF1E6;color:#8A2C0B;border-radius:var(--r);padding:12px 14px;font-size:15px;margin-top:22px;max-width:520px}
-body.expired .closed{display:block}
-body.expired .js-open-only{display:none!important}
 .timer{font-family:var(--display);font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 
 /* the award slip */
@@ -126,7 +123,6 @@ body.expired .js-open-only{display:none!important}
 .slip-top p{font-size:14px;color:var(--muted);margin-top:4px}
 .status{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:700 13px/1 var(--text);color:var(--covered);background:#E5F5EE;border-radius:999px;padding:7px 10px}
 .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-body.expired .status{color:#8A2C0B;background:#FFF1E6}
 .lines{list-style:none;margin:0;padding:0 22px}
 .lines li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--rule);font-size:15.5px}
 .lines li span:first-child{color:var(--ink);font-weight:500}
@@ -159,7 +155,6 @@ body.expired .status{color:#8A2C0B;background:#FFF1E6}
       <span class="for"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i>For health and life-science professionals and students</span>
       <h1>Healthcare data science, research and AI software, with your tuition fully covered</h1>
       <p class="lead">11 complete, self-paced HayMedics courses. You get 2 years' access to the video lessons, a verifiable certificate, and support in our WhatsApp community. The scholarship pays every naira of tuition.</p>
-      <div class="closed" role="status">Your 24-hour application window on this device has closed.</div>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>Verifiable certificate with QR</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 years' access, learn at your pace</li>
@@ -171,7 +166,7 @@ body.expired .status{color:#8A2C0B;background:#FFF1E6}
     <aside class="slip" aria-label="Your scholarship and what you pay">
       <div class="slip-top">
         <div><h2>Scholarship award</h2><p>HayMedics Academy · all 11 courses</p></div>
-        <span class="status"><span class="js-open-only">Open</span><span class="js-closed-only" hidden>Closed</span></span>
+        <span class="status"><span class="js-open-only">Open</span></span>
       </div>
       <ul class="lines">
         <li><span>Tuition<small>11 courses · 87 modules</small></span><s class="js-total">₦220,000</s></li>
@@ -930,7 +925,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 @media (min-width:860px){.sticky{display:none}}
 </style>
 <div class="sticky" id="sticky">
-  <div class="lbl"><b>Pay <span class="js-fee">₦6,900</span>, tuition ₦0</b><span class="js-open-only">Closes in <span class="timer js-timer">24:00:00</span></span><span class="js-closed-only" hidden>Application window closed</span></div>
+  <div class="lbl"><b>Pay <span class="js-fee">₦6,900</span>, tuition ₦0</b><span class="js-open-only">Closes in <span class="timer js-timer">24:00:00</span></span></div>
   <button type="button" class="btn btn-gold" data-apply>Apply now</button>
 </div>
 
@@ -970,10 +965,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .alt-btns a.wa{border-color:#25D366;color:#0F7A3F}
 .alt-btns a[hidden]{display:none}
 .alt.loud{background:#FFF6E7;border:0;border-radius:var(--r);padding:14px}
-.expired-box{display:none;padding:10px 0}
-.expired-box h3{font-size:20px;margin-bottom:8px}
-body.expired #appForm{display:none}
-body.expired .expired-box{display:block}
 @media (min-width:760px){.modal{align-items:center}.sheet{border-radius:22px;padding:26px 26px 24px}}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -981,10 +972,6 @@ body.expired .expired-box{display:block}
     <div class="sheet-h">
       <div><span class="kicker">Scholarship application</span><h2 id="mTitle">Apply for all 11 courses</h2></div>
       <button type="button" class="xbtn" id="mClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="expired-box" id="expiredBox">
-      <h3>Your application window has closed</h3>
-      <p>Each visitor has 24 hours to apply, and your 24 hours on this device are over. Applications open again on this device on <b class="js-reopen">a later date</b>.</p>
     </div>
     <form id="appForm" novalidate>
       <p class="sub">Fill this in, then pay the application fee on Paystack to secure your slot.</p>
@@ -1042,7 +1029,7 @@ body.expired .expired-box{display:block}
   $('waLink').href = waBase + encodeURIComponent('Hello Dr. Awwal, I want to pay and apply for the HayMedics Scholarship (all ' + NCOURSES + ' courses). My online payment is not going through.');
   $('yr').textContent = new Date().getFullYear();
 
-  // ---- each visitor's application window ----
+  // ---- each visitor's countdown (soft: it never blocks applying or paying) ----
   const WKEY = 'hm_scholar_window_v1', H = 3600 * 1000;
   let start = Date.now();
   try {
@@ -1051,25 +1038,23 @@ body.expired .expired-box{display:block}
     else localStorage.setItem(WKEY, String(start));
   } catch (e) {}
   const endsAt = start + HOURS * H;
-  const reopenAt = endsAt + REOPEN_DAYS * 24 * H;
-  each('.js-reopen', e => { e.textContent = new Date(reopenAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); });
   const pad = n => String(n).padStart(2, '0');
-  let timerId = 0;
+  let timerId = 0, ended = false;
+  function softEnd() {
+    if (ended) return; ended = true;
+    clearInterval(timerId);
+    each('.window.js-open-only', e => { e.innerHTML = '<span><b>Applications are still open.</b> Apply today to secure your scholarship.</span>'; });
+    each('.sticky .lbl .js-open-only', e => { e.textContent = 'Applications still open'; });
+  }
   function tick() {
     const left = endsAt - Date.now();
-    if (left <= 0) {
-      document.body.classList.add('expired');
-      each('.js-closed-only', e => { e.hidden = false; });
-      each('[data-apply]', b => { b.textContent = b.closest('.top, .sticky') ? 'Window closed' : 'Application window closed'; });
-      clearInterval(timerId);
-      return;
-    }
+    if (left <= 0) { softEnd(); return; }
     const s = Math.floor(left / 1000);
     const txt = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
     each('.js-timer', e => { e.textContent = txt; });
   }
   timerId = setInterval(tick, 1000); tick();
-  const isOpen = () => Date.now() < endsAt;
+  const isOpen = () => true;   // the countdown is a reminder only; applying and paying always work
 
   // ---- course cards open their curriculum; ViewContent once ----
   let viewed = false;
@@ -1137,6 +1122,18 @@ body.expired .expired-box{display:block}
     $('altPay').classList.toggle('loud', !!loud);
   }
 
+  // ---- Meta browser IDs, sent with the application so a confirmed payment can be matched to the ad ----
+  function metaCookie(n) {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
+    const v = m ? decodeURIComponent(m[1]) : '';
+    return /^fb\.\d\.\d+\.[\w.\-]{1,500}$/.test(v) ? v : '';
+  }
+  function metaClick() {
+    const c = metaCookie('_fbc'); if (c) return c;
+    const id = new URLSearchParams(location.search).get('fbclid') || '';
+    return /^[\w.\-]{1,500}$/.test(id) ? 'fb.1.' + Date.now() + '.' + id : '';
+  }
+
   // ---- record the application (before payment) so no applicant is lost ----
   function logApplication(d) {
     if (!/^https:\/\/script\.google\.com\//.test(C.appsScriptUrl || '')) return;
@@ -1148,7 +1145,6 @@ body.expired .expired-box{display:block}
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!isOpen()) { tick(); return; }
     if (!validate()) { const b = form.querySelector('.field.bad input, .field.bad select'); if (b) b.focus(); return; }
     if (!$('fAgree').checked) return fail('Please tick the box to confirm you understand that the fee is not refundable.');
     if (C.preview) return fail('This is a preview. Payment switches on when the page is live on haymedicsacademy.com.');
@@ -1157,7 +1153,8 @@ body.expired .expired-box{display:block}
 
     const ref = 'HAY-SCHOLAR-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const d = { action: 'apply', ref, name: val('name'), email: val('email').toLowerCase(), phone: val('phone'),
-                profession: val('profession'), currency: 'NGN', amount: FEE };
+                profession: val('profession'), currency: 'NGN', amount: FEE,
+                fbp: metaCookie('_fbp'), fbc: metaClick(), ua: navigator.userAgent.slice(0, 300) };
     $('waLink').href = waBase + encodeURIComponent('Hello Dr. Awwal, I want to pay and apply for the HayMedics Scholarship. My online payment is not going through.\nName: ' + d.name + '\nEmail: ' + d.email + '\nWhatsApp: ' + d.phone + '\nProfession: ' + d.profession);
 
     track('Lead', { content_name: 'HayMedics Scholarship application', currency: 'NGN', value: FEE });

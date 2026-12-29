@@ -24,7 +24,8 @@ window.HM_SCHOLAR = {
   whatsappNumber: "2348107820971",   // your WhatsApp, country code first, no + or spaces
   selarUrl: "https://selar.com/8397h7gi77",   // your Selar product link
 
-  // Each visitor's application window, and when it opens again on the same phone
+  // Each visitor's countdown (a reminder only: it never blocks applying or paying),
+  // and after how many days a fresh countdown starts on the same phone
   windowHours: 24,
   reopenAfterDays: 30,
 
