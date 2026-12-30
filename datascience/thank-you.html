@@ -49,7 +49,11 @@ var FORM_URL = 'https://script.google.com/macros/s/AKfycbzqbJwmqbvgvm23yR6_q3qiU
   if (/^https:\/\//.test(FORM_URL)) f.href = FORM_URL; else f.style.display = 'none';
   var q = new URLSearchParams(location.search), ref = (q.get('ref') || '').slice(0, 60), name = (q.get('name') || '').slice(0, 30);
   if (name) document.getElementById('title').firstChild.textContent = 'Payment received, ' + name + '. ';
-  if (q.get('plan') === 'inst') document.getElementById('instNote').style.display = 'block';
+  if (q.get('plan') === 'inst') {
+    var note = document.getElementById('instNote');
+    if (q.get('who') === 'student') note.innerHTML = note.innerHTML.split('₦30,000').join('₦20,000');
+    note.style.display = 'block';
+  }
   if (ref) { var r = document.getElementById('ref'); r.textContent = 'Payment reference: ' + ref; r.style.display = 'inline-block'; }
   var msg = "Hi Dr. Awwal, I've paid for the HayMedics Masterclass and need help" + (name ? '. My name is ' + name : '') + (ref ? '. Paystack reference: ' + ref : '') + '.';
   document.getElementById('wa').href = 'https://wa.me/2348107820971?text=' + encodeURIComponent(msg);
